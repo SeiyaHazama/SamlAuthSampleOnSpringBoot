@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<p>Hello: <span th:text="${userId}"></span> !</p>
+	<p>You have...</p>
+	<ul>
+	    <li th:each="entry : ${attributes}">
+	        <span th:text="${entry.key}"></span> :
+	        <span th:text="${entry.value}"></span>
+	    </li>
+	</ul>
+	<form action="/logout" method="post">
+	  <button type="submit">ログアウト（自分のみ）</button>
+	  <!-- CSRFトークンも忘れずに -->
+	  <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+	</form>
+	<a href="/logout-all">ログアウト（Keycloakも）</a>
+</body>
+</html>

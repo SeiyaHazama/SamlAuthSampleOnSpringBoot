@@ -1,0 +1,50 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.4'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'onl.amtrs.authsample'
+version = '1.0-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+	// OpenSAML4.1.1取得のために必要
+	maven {
+		url "https://build.shibboleth.net/maven/releases/"
+	}
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	compileOnly 'org.projectlombok:lombok'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.security:spring-security-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	
+	// Maven Repositoryから取得が必要な依存関係
+	implementation 'org.springframework.security:spring-security-saml2-service-provider'
+	implementation 'org.opensaml:opensaml-core:4.1.1'
+    implementation 'org.opensaml:opensaml-saml-impl:4.1.1'
+    implementation 'org.opensaml:opensaml-security-impl:4.1.1'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
