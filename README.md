@@ -12,6 +12,7 @@ Eclipseプロジェクトフォルダです。上記Keycloakと紐づけてあ�
 ### keycloak-26.3.2.zip（リポジトリ外）
 当サンプル用Keycloakです。開発モードに当サンプルの設定をプリセット済みです。
 当ファイルは大きいため、以下OneDrive（公開）からダウンロードしてください。
+
 [Microsoft OneDrive](https://1drv.ms/u/c/4406e3b93858064a/EbjrSKF3FelKmtC2H212gfwBKjrqvH01C1EAdlVUuUB5lQ?e=RRMEqU)
 
 ## 起動方法
@@ -38,7 +39,7 @@ $ ./kc.sh start-dev
 SamlRelyingPartyConfig.javaのコメントに記載の通り、OpenSSLを使ってprivate.keyとcertificate.crtを作成し、resourcesフォルダ直下に配置してください。
 
 #### 起動方法
-AuthSampleフォルダ内で以下のコマンドを実行して起動します。起動が完了すると、`localhost:8081`でKeycloakにアクセスできます。
+AuthSampleフォルダ内で以下のコマンドを実行して起動します。起動が完了すると、`localhost:8081`でアクセスできます。
 
 ```shell
 $ ./gradlew bootRun
